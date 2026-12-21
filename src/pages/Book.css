@@ -1,0 +1,147 @@
+
+.book-page {
+  max-width: 1400px;
+}
+
+.book-back {
+  display: inline-block;
+  margin-bottom: 30px;
+  color: #2bd97c;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.book-details {
+  display: flex;
+  align-items: flex-start;
+  gap: 35px;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+}
+
+.book-details__image {
+  width: 230px;
+  height: 300px;
+  flex-shrink: 0;
+}
+
+.book-details__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.book-details__info {
+  flex: 1;
+}
+
+.book-details__type {
+  color: #2bd97c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.book-details__info h1 {
+  margin: 12px 0;
+  color: #032b41;
+  font-size: 30px;
+}
+
+.book-details__info h3 {
+  color: #6b7280;
+  font-size: 16px;
+  font-weight: 400;
+  margin-bottom: 15px;
+}
+
+.book-details__author {
+  color: #032b41;
+  font-weight: 600;
+}
+
+.book-details__rating {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 22px 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.book-details__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.book-details__tags span {
+  background: #f0f7f4;
+  color: #15803d;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.book-details__button {
+  display: inline-block;
+  padding: 13px 25px;
+  background: #2bd97c;
+  color: #032b41;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 6px;
+}
+
+.book-details__button:hover {
+  background: #22c56c;
+}
+
+.book-details__subscription {
+  margin-top: 12px;
+  color: #b45309;
+  font-size: 13px;
+}
+
+.book-description {
+  margin-top: 30px;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.book-description h2 {
+  color: #032b41;
+  font-size: 21px;
+  margin-bottom: 15px;
+}
+
+.book-description p {
+  color: #6b7280;
+  font-size: 15px;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+@media (max-width: 700px) {
+  .book-details {
+    flex-direction: column;
+  }
+
+  .book-details__image {
+    width: 180px;
+    height: 240px;
+  }
+
+  .book-details__info h1 {
+    font-size: 24px;
+  }
+
+  .book-details__rating {
+    gap: 12px;
+  }
+}
