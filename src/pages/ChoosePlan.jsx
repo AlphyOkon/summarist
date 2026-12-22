@@ -1,10 +1,57 @@
 
 import { useState } from "react";
+import { auth } from "../firebase/firebase.js";
 import SideBar from "../components/SideBar/SideBar.jsx";
 import SearchBar from "../components/SearchBar/SearchBar.jsx";
 
 function ChoosePlan() {
   const [selectedPlan, setSelectedPlan] = useState("yearly");
+  const [loadingPlan, setLoadingPlan] = useState(null);
+  const [errorMessage, setErrorMessage] = useState("");
+
+  const handleCheckout = async (plan) => {
+    setErrorMessage("");
+    setLoadingPlan(plan);
+
+    try {
+      const user = auth.currentUser;
+
+      if (!user) {
+        throw new Error("Please log in before choosing a subscription.");
+      }
+
+      const token = await user.getIdToken();
+
+      const response = await fetch("/api/create-checkout-session", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ plan }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.error || "Unable to start checkout. Please try again."
+        );
+      }
+
+      if (!data.url) {
+        throw new Error("Stripe did not return a checkout URL.");
+      }
+
+      window.location.assign(data.url);
+    } catch (error) {
+      console.error("Checkout error:", error);
+      setErrorMessage(
+        error.message || "Something went wrong. Please try again."
+      );
+      setLoadingPlan(null);
+    }
+  };
 
   return (
     <div className="dashboard">
@@ -53,12 +100,18 @@ function ChoosePlan() {
               </ul>
 
               <button
-                onClick={() => setSelectedPlan("monthly")}
+                type="button"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  setSelectedPlan("monthly");
+                  handleCheckout("monthly");
+                }}
                 className="plan-card__button"
+                disabled={loadingPlan !== null}
               >
-                {selectedPlan === "monthly"
-                  ? "Selected"
-                  : "Choose Monthly"}
+                {loadingPlan === "monthly"
+                  ? "Redirecting..."
+                  : "Continue with Monthly"}
               </button>
             </div>
 
@@ -94,19 +147,30 @@ function ChoosePlan() {
               </ul>
 
               <button
-                onClick={() => setSelectedPlan("yearly")}
+                type="button"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  setSelectedPlan("yearly");
+                  handleCheckout("yearly");
+                }}
                 className="plan-card__button"
+                disabled={loadingPlan !== null}
               >
-                {selectedPlan === "yearly"
-                  ? "Selected"
-                  : "Choose Yearly"}
+                {loadingPlan === "yearly"
+                  ? "Redirecting..."
+                  : "Continue with Yearly"}
               </button>
             </div>
           </div>
 
+          {errorMessage && (
+            <p role="alert" className="plan-section__note">
+              {errorMessage}
+            </p>
+          )}
+
           <p className="plan-section__note">
-            Select a plan to continue. Payment processing will be
-            connected through Stripe.
+            Secure payments are processed through Stripe.
           </p>
         </section>
       </main>
@@ -115,4 +179,3 @@ function ChoosePlan() {
 }
 
 export default ChoosePlan;
-
