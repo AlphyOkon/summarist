@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import AuthModal from "../components/AuthModal/AuthModal";
 import {
   AiFillFileText,
@@ -15,6 +16,7 @@ import {
 } from "../firebase/auth";
 
 function Home() {
+  const navigate = useNavigate();
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [currentUser, setCurrentUser] = useState(null);
 const [authChecked, setAuthChecked] = useState(false);
@@ -23,10 +25,14 @@ useEffect(() => {
   const unsubscribe = listenToAuthChanges((user) => {
     setCurrentUser(user);
     setAuthChecked(true);
+
+    if (user) {
+      navigate("/for-you", { replace: true });
+    }
   });
 
   return () => unsubscribe();
-}, []);
+}, [navigate]);
   
 
   const openAuthModal = () => setIsAuthOpen(true);

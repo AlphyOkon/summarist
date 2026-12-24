@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   registerUser,
   loginUser,
@@ -12,6 +13,7 @@ import { saveUserProfile } from "../../firebase/firestore";
 import "./AuthModal.css";
 
 function AuthModal({ isOpen, onClose, onGuestLogin }) {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("login");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -44,9 +46,10 @@ function AuthModal({ isOpen, onClose, onGuestLogin }) {
         user = await registerUser(name, email, password);
       }
 
-      await saveUserProfile(user);
+          await saveUserProfile(user);
 
       onClose();
+      navigate("/for-you");
     } catch (error) {
       console.error("Authentication error:", error);
 
