@@ -7,6 +7,7 @@ import {
   HiOutlineCog,
   HiOutlineQuestionMarkCircle,
   HiOutlineLogout,
+  HiOutlineStar,
 } from "react-icons/hi";
 
 import "./SideBar.css";
@@ -38,6 +39,11 @@ function SideBar() {
         <NavLink to="/library" className="sidebar__link">
           <HiOutlineBookOpen />
           <span>My Library</span>
+        </NavLink>
+
+        <NavLink to="/choose-plan" className="sidebar__link">
+          <HiOutlineStar />
+          <span>Choose Your Plan</span>
         </NavLink>
 
         <NavLink to="/settings" className="sidebar__link">
